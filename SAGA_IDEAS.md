@@ -147,3 +147,19 @@ Source revision: Default branch `development` at [`ecdfe8e232f2`](https://github
 6. In _coerce_value validate typed mapping keys before string conversion, preventing collisions between distinguishable raw keys; check a harmless mixed numeric/string fixture against Mapping[str, int].
 7. In _coerce_value reject nonfinite floats for fields whose type contract requires a finite number, with a clear field location; check finite and nonfinite synthetic config values.
 8. In _coerce_value make exact input-type matches precede widening conversions for multi-type unions, so union annotation ordering does not arbitrarily turn an integer into a float; test reversed union declaration order.
+
+## 2026-12-28
+
+Default branch `development` at [`76569d905e48`](https://github.com/hrabanazviking/Project_Ember_Run_It_On_Your_Smart_Toaster/tree/76569d905e48cb878d9b8b6e49795f2908f0ed34); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source/document review; static, proposal only; cumulative SAGA_IDEAS.md checked.
+
+1. In src/ember/schemas/config.py CognitionConfig.resolved_num_drafts retain the profile's denied state when the target profile cannot afford cognition even if explicit num_drafts is supplied; check unsupported profile with explicit override and supported profile.
+2. In CognitionConfig.resolved_num_drafts compute the lower of explicit and supported cap or explicitly reject a request above cap, preserving the documented cap-not-raise rule; check oversized and smaller values in synthetic configuration only.
+3. In ConversationConfig.resolved_token_budget and resolved_max_episodes clarify behavior of zero and negative explicit values consistently with disabled-window semantics, so consuming code does not receive nonsensical negative budgets; test two valid and two invalid fixtures.
+4. In MCPServerSpec preserve immutability of env mapping by copying or freezing incoming data on construction, rather than letting caller changes silently alter frozen configuration; compare configuration before/after mutating source mapping.
+5. In CognitionConfig.tf_config freeze/copy nested mapping values at the config boundary or state explicitly that the adapter owns a snapshot; check nested mutable config changes after instantiation.
+6. In src/ember/well/brunnr/INTERFACE.md add a capability result for backend-supported filter operators instead of interpreting a filter silently as a broad read; compare two synthetic adapters with different filter support (contract proposal).
+7. In src/ember/thread/strengr/INTERFACE.md define a reconnect-attempt receipt separate from last successful handle identity; verify fixture returning Disconnected before and after a backend recovers (contract proposal).
+
+Limitations: No execution; no claims of demonstrated failures; fewer than 10 when not justified.
