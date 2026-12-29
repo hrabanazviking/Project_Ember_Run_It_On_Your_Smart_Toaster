@@ -163,3 +163,21 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 7. In src/ember/thread/strengr/INTERFACE.md define a reconnect-attempt receipt separate from last successful handle identity; verify fixture returning Disconnected before and after a backend recovers (contract proposal).
 
 Limitations: No execution; no claims of demonstrated failures; fewer than 10 when not justified.
+
+## 2026-12-29
+
+Default branch `development` at [`92cd57ff7f91`](https://github.com/hrabanazviking/Project_Ember_Run_It_On_Your_Smart_Toaster/tree/92cd57ff7f913b11078f5650307afb92bccdc260); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/ember/budgets.py; cumulative SAGA_IDEAS.md checked.
+
+1. In src/ember/budgets.py check_against reject nonfinite and negative measured costs before ceiling comparisons so an invalid measurement cannot be reported as fitting; test NaN, infinity and a legitimate zero fixture.
+2. In projected_monthly_growth_mib validate turns_per_day as a nonnegative integer rather than permitting negative or Boolean demand; check negative, true and ordinary workloads.
+3. In projected_monthly_growth_mib accept an explicit bounded day count labeled separately from the 30-day default, so real calendar estimates can be compared without mislabeling; check 28/30/31-day fixtures.
+4. In budget_for return a descriptive typed error for unsupported profile IDs before dictionary access; check valid enum, unknown identifier and wrong type.
+5. In check_against expose an optional structured result with dimension, measured value, ceiling and status while preserving existing text output; verify boundary and overrun fixtures.
+6. In measured_shape_fits label VM anchors separately from hardware-specific proof grade in its result metadata; check two reports using identical numbers but distinct measurement origins.
+7. In ProfileBudget add consistency validation for positive finite ceilings and reference host RAM at least the stated turn ceiling; check a synthetic inconsistent profile.
+8. In all_budgets add a coverage test asserting PROFILE_ORDER and _BUDGETS contain each ConversationProfile exactly once, preventing a new profile being silently omitted.
+9. In storage_bytes_per_turn add an explicit projected temporary pending-journal contribution separately from steady growth, preventing a backlog from being mistaken for permanent growth; check an offline backlog then drain.
+
+Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
