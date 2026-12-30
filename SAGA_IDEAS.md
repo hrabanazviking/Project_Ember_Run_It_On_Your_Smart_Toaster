@@ -181,3 +181,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: src/emb
 9. In storage_bytes_per_turn add an explicit projected temporary pending-journal contribution separately from steady growth, preventing a backlog from being mistaken for permanent growth; check an offline backlog then drain.
 
 Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
+
+
+## 2026-12-30
+
+Default branch `development` at [`1d5281f8a214`](https://github.com/hrabanazviking/Project_Ember_Run_It_On_Your_Smart_Toaster/tree/1d5281f8a2144d0027a4c963a3da8cd99502a519); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample: src/ember/spark/funi/windowing.py, src/ember/well/pending_journal.py; cumulative SAGA_IDEAS.md reviewed; no execution.
+
+1. **src/ember/spark/funi/windowing.py estimate_tokens** — Inject a lightweight backend-specific estimator while retaining cheap default.
+   - Payoff: Better admission for non-English prompts.
+   - Check: Compare fake tokenizer estimates for ASCII and multilingual samples.
+2. **src/ember/spark/funi/windowing.py episode_cost** — Account for message framing overhead separately from episode text.
+   - Payoff: Avoid systematic history underestimation.
+   - Check: Use many short turns with fake known framing cost.
+3. **src/ember/spark/funi/windowing.py window_history** — Expose explicit overbudget-newest status when newest kept despite budget.
+   - Payoff: Make deliberate exception visible to admission.
+   - Check: One long episode under tiny configured budget.
+4. **src/ember/spark/funi/windowing.py WindowedHistory** — Track summary token estimate separately and total incl summary.
+   - Payoff: Prevent summary from bypassing window budget accounting.
+   - Check: Compare same kept history with and without summary.
+5. **src/ember/spark/funi/windowing.py ExtractiveSummariser.summarise** — Stop constructing additional snippets after bounded capacity is reached, preserving omitted count.
+   - Payoff: Avoid transient unbounded string assembly.
+   - Check: Compare outputs on many synthetic dropped turns.
+6. **src/ember/spark/funi/windowing.py window_history** — Document and test zero episode cap versus zero token budget precedence.
+   - Payoff: Make newest preservation contract unambiguous.
+   - Check: Exercise cap 0/budget 0 with a nonempty history.
+7. **src/ember/well/pending_journal.py episode_from_payload** — Reject booleans and fractional values before converting cited_chunk_ids.
+   - Payoff: Prevent accidental identifier coercion.
+   - Check: Compare integer, boolean and fractional fixture entries.
+8. **src/ember/well/pending_journal.py episode_from_payload** — Differentiate missing optional timestamp from malformed supplied timestamp.
+   - Payoff: Retain durable replay diagnostics.
+   - Check: Decode absent and malformed timestamp fixtures.
+9. **src/ember/well/pending_journal.py PendingJournal._claim** — Differentiate vanished entry from filesystem error in drain receipt.
+   - Payoff: Avoid reporting permission problem as another worker's claim.
+   - Check: Mock FileNotFoundError vs PermissionError.
+10. **src/ember/well/pending_journal.py PendingJournal.files** — Add bounded batch iteration and deterministic continuation key to drain workflow.
+   - Payoff: Limit memory for large backlogs.
+   - Check: Synthetic backlog sorted across two batches.
+
+Coverage note: Ten proposals from sampled source, not exhaustive; no runtime proof.
+
