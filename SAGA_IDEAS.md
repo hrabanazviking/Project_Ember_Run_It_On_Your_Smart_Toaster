@@ -222,3 +222,25 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample
 
 Coverage note: Ten proposals from sampled source, not exhaustive; no runtime proof.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`e1f253afa449`](https://github.com/hrabanazviking/Project_Ember_Run_It_On_Your_Smart_Toaster/tree/e1f253afa449645b3c69807f0a8480b5879c2653); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/ember/config/yaml_loader.py load_yaml** — Correct the TOML migration error hint to require actual syntax conversion rather than simply renaming the file.
+   - Payoff: Prevents generating another parser failure.
+   - Check: Fake missing optional YAML package and inspect the remediation text.
+2. **src/ember/config/yaml_loader.py load_yaml** — Distinguish an empty document from explicit null at the root if they are intended to have different semantics.
+   - Payoff: Prevents accidental null configuration being treated as an empty file.
+   - Check: Compare empty, comments-only, explicit null and mapping.
+3. **src/ember/config/overlay.py apply_env_overrides** — Allow a diagnostics accessor reporting the source layer for redirected inference and embedding endpoint without recording values.
+   - Payoff: Makes environment overrides explainable.
+   - Check: Use synthetic env mapping, compare source tags with no override.
+4. **src/ember/config/toml_loader.py load_toml** — Define reproducible path/error diagnostics for Unicode decoding failures as well as parser errors.
+   - Payoff: Makes malformed operator config actionable.
+   - Check: Use an invalid-UTF8 temporary file.
+
+Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
