@@ -244,3 +244,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Use an invalid-UTF8 temporary file.
 
 Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`0f09be69f565`](https://github.com/hrabanazviking/Project_Ember_Run_It_On_Your_Smart_Toaster/tree/0f09be69f565138a51d638236f0ba3cdf80a6a59); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/ember/api.py api_manifest** — Unique canonical paths: Distinguish alias exports and reject duplicate exact manifest paths.
+   - Payoff: Compatibility manifest remains a set of independent contracts.
+   - Check: Mock overlapping frozen and generated path..
+2. **src/ember/api.py _parse_version** — Strict version grammar: Use documented ASCII decimal version grammar, reject excessive components and malformed numeric strings without raising.
+   - Payoff: Malformed compatibility declaration fails predictably.
+   - Check: Unicode superscript and oversized numeric component..
+3. **src/ember/api.py verify_api_surface** — Missing export list diagnostic: Check absence or invalid type of __all__ before iterating.
+   - Payoff: Broken module produces structured compatibility problems.
+   - Check: Mock module with missing and non-list __all__..
+4. **src/ember/api.py verify_api_surface** — Frozen signature comparison: Compare callable signature against explicit prior-major manifest independently of simple attribute presence.
+   - Payoff: Detect incompatible edits retaining the same name.
+   - Check: Fake function with removed keyword..
+5. **src/ember/api.py api_manifest** — Version consistency fixture: Check version integer and string major agree and distinguish core version from package version.
+   - Payoff: Versioning errors are caught before binding.
+   - Check: Mock mismatched major literals..
+6. **src/ember/diary.py record** — Short-write accounting: Handle short writes explicitly under the existing lock; report incomplete line as failed.
+   - Payoff: Receipt accurately tracks durable completion.
+   - Check: Mock os.write returning fewer bytes..
+7. **src/ember/diary.py read_recent** — Bound read processing: Keep only the requested recent entries using a bounded deque or reverse scan while preserving chronological output.
+   - Payoff: Avoid large transient diary list.
+   - Check: Thousands of synthetic entries, max_entries=3..
+8. **src/ember/diary.py read_recent** — Invalid encoding outcome: Handle corrupt UTF-8 page under the documented unreadable-file contract.
+   - Payoff: A damaged page cannot crash reader.
+   - Check: Fixture with valid neighboring day and invalid bytes..
+9. **src/ember/diary.py record** — Date zone clarity: Record UTC offset separately or expose it in rendered metadata, while retaining daily local grouping.
+   - Payoff: Distinguishes ambiguous local time during fallback.
+   - Check: Two different instants sharing clock time..
+10. **src/ember/diary.py record** — Portable lock capability: Expose whether locking is supported rather than claiming equivalent concurrent behavior on all OSs.
+   - Payoff: Operators understand weaker append guarantee.
+   - Check: Mock missing fcntl and POSIX lock..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
