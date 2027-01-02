@@ -284,3 +284,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock missing fcntl and POSIX lock..
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-02
+
+Default branch `development` at [`e3187b0b9fbd`](https://github.com/hrabanazviking/Project_Ember_Run_It_On_Your_Smart_Toaster/tree/e3187b0b9fbd985eb1b3b9df23a77778d514d49d); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/ember/well/pending_journal.py** — Versioned payload reader: Set an explicit payload schema version while distinguishing versionless legacy files
+   - Payoff: Supports deliberate migration rather than ambiguous future interpretation
+   - Check: Decode legacy and current mock episode files.
+2. **src/ember/well/pending_journal.py** — Strict disconnect flag: Validate JSON boolean semantics rather than accepting arbitrary truthiness in the payload parser
+   - Payoff: Avoids accidental misclassification of a journaled turn
+   - Check: Compare false, true and an invalid textual flag.
+3. **src/ember/well/pending_journal.py** — Temporal ordering validation: Check that both supplied times are valid and completion does not precede start
+   - Payoff: Keeps duration and replay metadata coherent
+   - Check: Test valid and reversed fictional times.
+4. **src/ember/well/pending_journal.py** — Stable sequence tiebreak: Record an explicit insertion ordinal when available rather than assuming a random suffix represents temporal order at equal timestamps
+   - Payoff: Preserves journal ordering on coarse clocks
+   - Check: Append a toy pair with identical timestamp and verify stable order.
+5. **src/ember/well/pending_journal.py** — Prepublish temporary cleanup: Cover exceptions occurring during temporary-file write and fsync, not only final rename
+   - Payoff: Avoids accumulation of unused fragments during ordinary storage faults
+   - Check: Use a fake temporary filesystem and simulated short write.
+6. **src/ember/well/pending_journal.py** — Corrupt metadata format: Separate parser error category and human-readable message in CorruptEntry
+   - Payoff: Lets callers group failures without parsing exception prose
+   - Check: Compare malformed JSON and valid JSON with wrong shape.
+7. **src/ember/config/overlay.py apply_env_overrides** — Config source receipt: Return optional metadata indicating which fields were overridden by the environment, without storing environment values
+   - Payoff: Helps operator explain apparently ignored config values
+   - Check: Compare empty environment and deliberate override with fake endpoints.
+8. **src/ember/well/pending_journal.py PendingJournal.drain** — Claim release outcome: Return an explicit result for successful versus unsuccessful claim release so a failed requeue cannot be mistaken for a queued episode
+   - Payoff: Makes interrupted journal intake auditable
+   - Check: Stub a Well refusal and separate mock rename failure; distinguish both outcomes.
+9. **src/ember/well/pending_journal.py PendingJournal.drain** — Quarantine outcome accounting: Record confirmed quarantine disposition separately from parser diagnosis and retain uncertain paths visibly
+   - Payoff: Prevents a failed quarantine move looking like completed cleanup
+   - Check: Use mock corruption with successful and unsuccessful move.
+10. **src/ember/well/pending_journal.py PendingJournal.drain** — Accepted but cleanup-pending receipt: Track accepted journal episodes with an outstanding local cleanup outcome distinctly from fully drained episodes
+   - Payoff: Makes recovery state legible when post-accept deletion fails
+   - Check: Inject a mock accepted episode and local unlink failure.
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
